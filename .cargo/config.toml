@@ -1,0 +1,9 @@
+# Cargo ignores crate versions published less than 7 days ago when it
+# resolves new versions (cargo update, lock file maintenance).
+# Versions already in Cargo.lock are kept. Needs Cargo 1.100 or later.
+# Same setting as code-stats-rs/.cargo/config.toml. Cargo reads config from
+# the directory it runs in and its parents, so this copy applies when cargo
+# runs from the repo root (as Renovate may), and the code-stats-rs copy
+# applies when it runs inside code-stats-rs (as CI does).
+[registry]
+global-min-publish-age = "7 days"
